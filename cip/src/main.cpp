@@ -81,7 +81,6 @@ void write_file(const fs::path& path, const std::string& data) {
     fs::create_directories(path.parent_path());
 
     if (is_image_extension(path)) {
-        // Base64 → binary
         auto decoded = base64_decode(data);
 
         std::ofstream ofs(path, std::ios::binary | std::ios::trunc);
@@ -91,7 +90,6 @@ void write_file(const fs::path& path, const std::string& data) {
 
         ofs.write(reinterpret_cast<const char*>(decoded.data()), decoded.size());
     } else {
-        // Plain text
         std::ofstream ofs(path, std::ios::out | std::ios::trunc);
         if (!ofs) {
             throw std::runtime_error("Failed to open file for text write");
