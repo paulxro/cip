@@ -1,0 +1,10 @@
+.vscode/*
+.venv/*
+
+cip/build/*
+cip/bin/*
+
+server/__pycache__/*
+
+.env
+
